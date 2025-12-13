@@ -1,98 +1,289 @@
+# NestJS Enterprise Boilerplate
+
 <p align="center">
   <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
 </p>
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+<p align="center">A production-ready NestJS boilerplate with enterprise-level architecture, following best practices for scalable and maintainable applications.</p>
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
 
-## Description
+## 🌟 Features
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+- ✅ **Enterprise Architecture** - Scalable folder structure with clear separation of concerns
+- ✅ **Authentication & Authorization** - JWT-based auth with guards and decorators
+- ✅ **Database Integration** - TypeORM with PostgreSQL
+- ✅ **API Documentation** - Swagger/OpenAPI integration
+- ✅ **Security** - Password hashing with bcrypt, global auth guard
+- ✅ **Validation** - Class-validator for DTO validation
+- ✅ **Modular Design** - Domain-driven structure ready for expansion
+- ✅ **Helper Utilities** - Response and exception helpers
+- ✅ **TypeScript** - Full type safety
 
-## Project setup
+## 📁 Project Structure
 
-```bash
-$ npm install
+```
+src/
+├── common/                          # Shared utilities across modules
+│   ├── constants/                   # Global constants
+│   ├── decorators/                  # Custom decorators
+│   │   ├── current-user.decorator.ts
+│   │   └── public.decorator.ts
+│   ├── guards/                      # Authentication guards
+│   │   └── auth.guard.ts
+│   ├── helpers/                     # Helper utilities
+│   │   ├── exceptions/              # Exception helpers
+│   │   └── responses/               # Response formatters
+│   ├── interfaces/                  # Shared interfaces
+│   ├── pipes/                       # Custom pipes
+│   └── serializers/                 # Data serializers
+├── config/                          # Configuration modules
+│   ├── app/                         # App configuration
+│   ├── database/                    # Database configuration
+│   │   └── postgres/
+│   │       └── postgres.module.ts
+│   └── swagger/                     # Swagger configuration
+│       └── swagger.config.ts
+├── models/                          # Domain models
+│   └── users/                       # User domain
+│       ├── constants/               # User-specific constants
+│       ├── dto/                     # Data transfer objects
+│       ├── entities/                # TypeORM entities
+│       ├── interfaces/              # User interfaces
+│       ├── serializers/             # User serializers
+│       ├── users.controller.ts
+│       ├── users.service.ts
+│       ├── users.module.ts
+│       └── users.providers.ts
+├── authentication/                  # Authentication module
+│   ├── constants/                   # Auth constants
+│   ├── dto/                         # Auth DTOs
+│   ├── authentication.controller.ts
+│   ├── authentication.service.ts
+│   └── authentication.module.ts
+├── providers/                       # External service providers
+│   └── database/                    # Database providers
+│       └── postgres/
+│           └── postgres.provider.ts
+├── app.controller.ts
+├── app.module.ts
+├── app.service.ts
+└── main.ts
 ```
 
-## Compile and run the project
+## 🚀 Getting Started
 
+### Prerequisites
+
+- Node.js (v18 or higher)
+- PostgreSQL (v14 or higher)
+- npm or yarn
+
+### Installation
+
+1. **Clone the repository**
 ```bash
-# development
-$ npm run start
-
-# watch mode
-$ npm run start:dev
-
-# production mode
-$ npm run start:prod
+git clone git@github.com:zahidrahimoon/nest-boiler.git
+cd nest-boiler
 ```
 
-## Run tests
-
+2. **Install dependencies**
 ```bash
-# unit tests
-$ npm run test
-
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
+npm install
 ```
 
-## Deployment
+3. **Environment Setup**
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
+Create a `.env` file in the root directory:
 
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+```env
+# Application
+PORT=3000
 
-```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
+# Database
+DB_HOST=localhost
+DB_PORT=5432
+DB_USERNAME=postgres
+DB_PASSWORD=your_password
+DB_NAME=nestjs_lms
+
+# JWT
+JWT_SECRET=your_super_secret_jwt_key
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+4. **Run the application**
 
-## Resources
+```bash
+# Development mode with hot-reload
+npm run start:dev
 
-Check out a few resources that may come in handy when working with NestJS:
+# Production mode
+npm run start:prod
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+# Debug mode
+npm run start:debug
+```
 
-## Support
+The application will be available at `http://localhost:3000`
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+## 📚 API Documentation
 
-## Stay in touch
+Swagger documentation is available at: `http://localhost:3000/documentation`
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+### Available Endpoints
 
-## License
+#### Authentication
+- `POST /auth/signup` - Register a new user
+- `POST /auth/login` - Login with email and password
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+#### User
+- `GET /user/profile` - Get authenticated user profile (requires JWT token)
+
+## 🔐 Authentication
+
+This boilerplate uses JWT-based authentication with the following flow:
+
+1. **Public Routes** - Use `@Public()` decorator to bypass authentication
+2. **Protected Routes** - All routes are protected by default via global `AuthGuard`
+3. **Current User** - Use `@CurrentUser()` decorator to access authenticated user data
+
+### Decorators
+
+- `@Public()` - Mark routes as public (no authentication required)
+- `@CurrentUser()` - Access authenticated user data in route handlers
+
+## 🗄️ Database
+
+### TypeORM Configuration
+
+The application uses TypeORM with PostgreSQL. Entity registration is done in:
+`src/providers/database/postgres/postgres.provider.ts`
+
+### Adding New Entities
+
+1. Create entity in `src/models/{domain}/entities/`
+2. Register entity in `src/providers/database/postgres/postgres.provider.ts`
+
+## 🧩 Adding New Features
+
+### Creating a New Model
+
+Follow the domain-driven structure:
+
+```bash
+src/models/courses/
+├── constants/
+├── dto/
+│   ├── create-course.dto.ts
+│   ├── update-course.dto.ts
+│   └── course-response.dto.ts
+├── entities/
+│   └── course.entity.ts
+├── serializers/
+│   └── course.serializer.ts
+├── courses.controller.ts
+├── courses.service.ts
+├── courses.module.ts
+└── courses.providers.ts
+```
+
+## 🛠️ Helper Utilities
+
+### Response Helper
+- `ResponseHelper.success()` - Standardized success responses
+- `ResponseHelper.paginated()` - Paginated data responses
+- `ResponseHelper.error()` - Error responses
+
+### Exception Helper
+- `ExceptionHelper.notFound()` - 404 Not Found
+- `ExceptionHelper.badRequest()` - 400 Bad Request
+- `ExceptionHelper.unauthorized()` - 401 Unauthorized
+- `ExceptionHelper.conflict()` - 409 Conflict
+
+## 🧪 Testing
+
+```bash
+# Unit tests
+npm run test
+
+# E2E tests
+npm run test:e2e
+
+# Test coverage
+npm run test:cov
+```
+
+## 📦 Build
+
+```bash
+# Build for production
+npm run build
+
+# Run production build
+npm run start:prod
+```
+
+## 🏗️ Architecture Principles
+
+### Separation of Concerns
+- **Common**: Shared utilities and cross-cutting concerns
+- **Config**: Application configuration
+- **Models**: Domain-specific business logic
+- **Providers**: External service integrations
+
+### Scalability
+- Modular design allows independent development
+- Clear patterns for adding new features
+- Domain-driven structure
+
+### Maintainability
+- Predictable file locations
+- Consistent naming conventions
+- Clear module boundaries
+
+## 🔧 Configuration
+
+### Swagger Configuration
+Customize API documentation in `src/config/swagger/swagger.config.ts`
+
+### Database Configuration
+Modify database settings in `src/providers/database/postgres/postgres.provider.ts`
+
+## 📝 Code Style
+
+This project follows NestJS best practices and conventions:
+- Use DTOs for data validation
+- Implement serializers for response transformation
+- Use guards for authorization
+- Use decorators for metadata
+- Follow domain-driven design
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+
+## 🙏 Acknowledgments
+
+- [NestJS](https://nestjs.com/) - The progressive Node.js framework
+- [TypeORM](https://typeorm.io/) - ORM for TypeScript
+- [Swagger](https://swagger.io/) - API documentation
+
+## 📞 Support
+
+For questions and support:
+- Visit [NestJS Documentation](https://docs.nestjs.com)
+- Join [NestJS Discord](https://discord.gg/G7Qnnhy)
+
+## 👨‍💻 Author
+
+**Muhammad Zahid Ali Rahimoon**
+
+## 🔗 Repository
+
+[GitHub Repository](https://github.com/zahidrahimoon/nest-boiler)
+
+
