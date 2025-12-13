@@ -8,7 +8,7 @@ export class SwaggerConfig {
       .setDescription('Learning Management System API documentation')
       .setVersion('1.0')
       .addTag('Authentication', 'User authentication endpoints')
-      .addTag('User', 'User management endpoints')
+      .addTag('Users', 'User management endpoints')
       .addBearerAuth()
       .build();
 
