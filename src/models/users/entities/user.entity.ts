@@ -5,7 +5,7 @@ import {
   CreateDateColumn,
   UpdateDateColumn,
 } from 'typeorm';
-import { UserRole } from '../user.types';
+import { UserRole } from '../constants/user-role.constant';
 
 @Entity('users')
 export class User {

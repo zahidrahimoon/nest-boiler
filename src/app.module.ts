@@ -3,10 +3,10 @@ import { ConfigModule } from '@nestjs/config';
 import { APP_GUARD } from '@nestjs/core';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
-import { AuthModule } from './auth/auth.module';
-import { UserModule } from './user/user.module';
-import { DatabaseModule } from './database/database.module';
-import { AuthGuard } from './auth/auth.guard';
+import { AuthenticationModule } from './authentication/authentication.module';
+import { UsersModule } from './models/users/users.module';
+import { DatabaseModule } from './config/database/postgres/postgres.module';
+import { AuthGuard } from './common/guards/auth.guard';
 
 @Module({
   imports: [
@@ -14,8 +14,8 @@ import { AuthGuard } from './auth/auth.guard';
       isGlobal: true,
     }),
     DatabaseModule,
-    AuthModule,
-    UserModule,
+    AuthenticationModule,
+    UsersModule,
   ],
   controllers: [AppController],
   providers: [
@@ -27,3 +27,4 @@ import { AuthGuard } from './auth/auth.guard';
   ],
 })
 export class AppModule {}
+

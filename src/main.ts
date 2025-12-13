@@ -1,7 +1,7 @@
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import { ValidationPipe } from '@nestjs/common';
-import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
+import { SwaggerConfig } from './config/swagger/swagger.config';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
@@ -9,17 +9,8 @@ async function bootstrap() {
   // Enable validation
   app.useGlobalPipes(new ValidationPipe());
 
-  // Swagger configuration
-  const config = new DocumentBuilder()
-    .setTitle('NestJS LMS API')
-    .setDescription('Learning Management System API documentation')
-    .setVersion('1.0')
-    .addTag('Authentication', 'User authentication endpoints')
-    .addBearerAuth()
-    .build();
-  
-  const document = SwaggerModule.createDocument(app, config);
-  SwaggerModule.setup('documentation', app, document);
+  // Setup Swagger documentation
+  SwaggerConfig.setup(app);
 
   await app.listen(process.env.PORT ?? 3000);
 }

@@ -1,7 +1,7 @@
 import { IsEmail, IsString, MinLength, MaxLength, IsNotEmpty } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
 
-export class RegisterUserDto {
+export class RegisterDto {
     @ApiProperty({
         description: 'User first name',
         example: 'John',

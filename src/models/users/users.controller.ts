@@ -1,14 +1,15 @@
 import { Controller, Get } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiResponse, ApiBearerAuth } from '@nestjs/swagger';
-import { UserService } from './user.service';
-import { CurrentUser } from '../auth/decorators/current-user.decorator';
+import { CurrentUser } from '../../common/decorators/current-user.decorator';
 import { UserProfileDto } from './dto/user-profile.dto';
+import { UserSerializer } from './serializers/user.serializer';
+import { UsersService } from './users.service';
 
 @ApiTags('User')
 @ApiBearerAuth()
 @Controller('user')
-export class UserController {
-    constructor(private userService: UserService) {}
+export class UsersController {
+    constructor(private usersService: UsersService) {}
 
     @Get('profile')
     @ApiOperation({
@@ -20,14 +21,8 @@ export class UserController {
         description: 'User profile retrieved successfully',
         type: UserProfileDto
     })
-    @ApiResponse({
-        status: 401,
-        description: 'Unauthorized - Invalid or missing token'
-    })
     async getProfile(@CurrentUser() user: any): Promise<UserProfileDto> {
-        const userProfile = await this.userService.findById(user.sub);
-        // Remove password from response
-        const { password, ...profileData } = userProfile;
-        return profileData;
+        const userProfile = await this.usersService.findById(user.sub);
+        return UserSerializer.serialize(userProfile);
     }
 }

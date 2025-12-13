@@ -1,15 +1,15 @@
 import { Body, Controller, Post, HttpCode, HttpStatus } from '@nestjs/common';
-import { AuthService } from './auth.service';
-import { RegisterUserDto } from './dto/registerUser.dto';
-import { LoginUserDto } from './dto/loginUser.dto';
+import { AuthenticationService } from './authentication.service';
+import { RegisterDto } from './dto/register.dto';
+import { LoginDto } from './dto/login.dto';
 import { AuthResponseDto } from './dto/auth-response.dto';
 import { ApiTags, ApiOperation, ApiResponse, ApiBody } from '@nestjs/swagger';
-import { Public } from './decorators/public.decorator';
+import { Public } from '../common/decorators/public.decorator';
 
 @ApiTags('Authentication')
 @Controller('auth')
-export class AuthController {
-    constructor(private authService: AuthService) {}
+export class AuthenticationController {
+    constructor(private authenticationService: AuthenticationService) {}
 
     @Public()
     @Post('signup')
@@ -18,14 +18,14 @@ export class AuthController {
         summary: 'Register a new user',
         description: 'Creates a new user account with the provided details and returns a JWT token'
     })
-    @ApiBody({ type: RegisterUserDto })
+    @ApiBody({ type: RegisterDto })
     @ApiResponse({ 
         status: 201, 
         description: 'User successfully registered',
         type: AuthResponseDto
     })
-    async signup(@Body() registerUserDto: RegisterUserDto): Promise<AuthResponseDto> {
-        const token = await this.authService.signup(registerUserDto)
+    async signup(@Body() registerDto: RegisterDto): Promise<AuthResponseDto> {
+        const token = await this.authenticationService.signup(registerDto)
         return token
     }
 
@@ -36,14 +36,14 @@ export class AuthController {
         summary: 'Login user',
         description: 'Authenticates a user with email and password, returns a JWT token on success'
     })
-    @ApiBody({ type: LoginUserDto })
+    @ApiBody({ type: LoginDto })
     @ApiResponse({ 
         status: 200, 
         description: 'User successfully authenticated',
         type: AuthResponseDto
     })
-    async login(@Body() loginUserDto: LoginUserDto): Promise<AuthResponseDto> {
-        const token = await this.authService.login(loginUserDto)
+    async login(@Body() loginDto: LoginDto): Promise<AuthResponseDto> {
+        const token = await this.authenticationService.login(loginDto)
         return token
     }
 }
