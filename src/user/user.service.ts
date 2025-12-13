@@ -1,4 +1,4 @@
-import { Injectable, Inject } from '@nestjs/common';
+import { Injectable, Inject, ConflictException } from '@nestjs/common';
 import { Repository } from 'typeorm';
 import { User } from './entities/user.entity';
 import { RegisterUserDto } from '../auth/dto/registerUser.dto';
@@ -10,9 +10,22 @@ export class UserService {
         private userRepository: Repository<User>,
     ) {}
 
-    async createUser(registerUserDto: RegisterUserDto) {
-        const newUser = this.userRepository.create(registerUserDto);
-        await this.userRepository.save(newUser);
-        return { message: 'User created successfully' };
+    async createUser(registerUserDto: RegisterUserDto): Promise<User> {
+        try {
+            const existingUser = await this.userRepository.findOne({ where: { email: registerUserDto.email } });
+            if (existingUser) {
+                throw new ConflictException('User with this email already exists');
+            }
+            const newUser = this.userRepository.create(registerUserDto);
+            await this.userRepository.save(newUser);
+            return newUser;
+        } catch (error) {
+            console.error('Error creating user:', error);
+            throw error;
+        }
+    }
+
+    async findByEmail(email: string): Promise<User | null> {
+        return await this.userRepository.findOne({ where: { email } });
     }
 }
