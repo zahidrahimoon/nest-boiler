@@ -2,6 +2,7 @@ import { Injectable, Inject, ConflictException, NotFoundException } from '@nestj
 import { Repository } from 'typeorm';
 import { User } from './entities/user.entity';
 import { CreateUserDto } from './dto/create-user.dto';
+import { UpdateUserDto } from './dto/update-user.dto';
 
 @Injectable()
 export class UsersService {
@@ -25,6 +26,10 @@ export class UsersService {
         }
     }
 
+    async findAll(): Promise<User[]> {
+        return await this.userRepository.find();
+    }
+
     async findByEmail(email: string): Promise<User | null> {
         return await this.userRepository.findOne({ where: { email } });
     }
@@ -35,5 +40,25 @@ export class UsersService {
             throw new NotFoundException('User not found');
         }
         return user;
+    }
+
+    async updateUser(id: number, updateUserDto: UpdateUserDto): Promise<User> {
+        const user = await this.findById(id);
+        
+        // Check if email is being updated and if it's already taken
+        if (updateUserDto.email && updateUserDto.email !== user.email) {
+            const existingUser = await this.userRepository.findOne({ where: { email: updateUserDto.email } });
+            if (existingUser) {
+                throw new ConflictException('Email already in use');
+            }
+        }
+
+        Object.assign(user, updateUserDto);
+        return await this.userRepository.save(user);
+    }
+
+    async deleteUser(id: number): Promise<void> {
+        const user = await this.findById(id);
+        await this.userRepository.remove(user);
     }
 }
